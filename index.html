@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INGET TUGAS DEK - Daftar Tugas Kuliah Semester 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #fce688 0%, #c8e1a6 48%, #0d9da4 100%);
+      min-height: 100vh;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0d9da4;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0a7b80;
+    }
+    /* Custom Checkbox */
+    .task-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #0d9da4;
+      border-radius: 6px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .task-checkbox:checked {
+      background-color: #0d9da4;
+      border-color: #0d9da4;
+    }
+    .task-checkbox:checked::after {
+      content: "✓";
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 text-slate-800">
+
+  <div class="max-w-7xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-md rounded-2xl shadow-lg border border-white/60 p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase bg-[#fce688] text-[#07585c] mb-2">
+          <span>Semester 4</span>
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-[#07585c] tracking-tight">
+          INGET TUGAS DEK
+        </h1>
+        <p class="text-sm text-slate-600 mt-0.5">
+          Daftar Tugas Kuliah Semester 4 — Fredo Dionisius Sinaga
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="open-modal-btn" class="inline-flex items-center gap-2 bg-[#0d9da4] hover:bg-[#0a7b80] text-white font-semibold px-5 py-2.5 rounded-xl shadow-md transition active:scale-95">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+          </svg>
+          Tambah Tugas
+        </button>
+      </div>
+    </header>
+
+    <!-- 3 Kartu Statistik -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Total Tugas -->
+      <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-md border border-white/60 p-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Tugas</p>
+          <p id="stat-total" class="text-3xl font-extrabold text-[#07585c] mt-1">0</p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-[#0d9da4]/15 text-[#0d9da4] flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tugas Selesai -->
+      <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-md border border-white/60 p-5 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tugas Selesai</p>
+          <p id="stat-done" class="text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Progres Penyelesaian -->
+      <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-md border border-white/60 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Progres Penyelesaian</p>
+          <span id="stat-percent" class="text-lg font-extrabold text-[#0d9da4]">0%</span>
+        </div>
+        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-[#0d9da4] to-[#fce688] rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabel Daftar Tugas -->
+    <section class="bg-white/95 backdrop-blur-md rounded-2xl shadow-lg border border-white/60 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0d9da4] text-white text-xs font-bold uppercase tracking-wider">
+              <th class="px-4 py-3.5 text-center w-12">No</th>
+              <th class="px-4 py-3.5 text-center w-16">Status</th>
+              <th class="px-4 py-3.5 min-w-[200px]">Tugas</th>
+              <th class="px-4 py-3.5 min-w-[140px]">Mata Kuliah</th>
+              <th class="px-4 py-3.5 text-center w-28">Kategori</th>
+              <th class="px-4 py-3.5 text-center w-28">Priority</th>
+              <th class="px-4 py-3.5 min-w-[150px]">Deadline</th>
+              <th class="px-4 py-3.5 min-w-[180px]">Catatan</th>
+              <th class="px-4 py-3.5 text-center w-24">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="task-table-body" class="divide-y divide-slate-200/80 text-sm">
+            <!-- Diisi oleh JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="hidden py-14 text-center text-slate-500">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-[#fce688]/50 text-[#07585c] flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <p class="font-semibold text-[#07585c]">Belum ada tugas</p>
+        <p class="text-xs mt-1">Klik tombol <strong>+ Tambah Tugas</strong> untuk mulai mencatat.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal Tambah / Edit Tugas -->
+  <div id="task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden animate-fadeIn">
+      <div class="bg-[#0d9da4] text-white px-6 py-4 flex items-center justify-between">
+        <h2 id="modal-title" class="text-lg font-bold">Tambah Tugas Baru</h2>
+        <button id="close-modal-btn" class="text-white/80 hover:text-white transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="task-form" class="p-6 space-y-4">
+        <input type="hidden" id="task-id" />
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama Tugas *</label>
+          <input type="text" id="task-name" required placeholder="Contoh: Review Jurnal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mata Kuliah *</label>
+          <input type="text" id="task-course" required placeholder="Contoh: Psikometri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Kategori</label>
+            <select id="task-category" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm bg-white">
+              <option value="Individu">Individu</option>
+              <option value="Kelompok">Kelompok</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Priority</label>
+            <select id="task-priority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm bg-white">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tanggal Deadline</label>
+            <input type="date" id="task-date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Jam Deadline</label>
+            <input type="time" id="task-time" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Catatan</label>
+          <textarea id="task-notes" rows="2" placeholder="Contoh: Kumpul via e-learning..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0d9da4] text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#0d9da4] hover:bg-[#0a7b80] text-white font-semibold text-sm shadow-md transition">
+            Simpan Tugas
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-6 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-slate-800">Hapus Tugas?</h3>
+        <p class="text-xs text-slate-500 mt-1">Tugas yang dihapus tidak dapat dikembalikan.</p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="cancel-delete-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 font-semibold text-sm hover:bg-slate-50 transition">
+          Batal
+        </button>
+        <button id="confirm-delete-btn" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-md transition">
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'inget_tugas_dek_sem4_v1';
+    const defaultTasks = [];
+
+    let tasks = loadTasks();
+    let deleteTargetId = null;
+
+    // DOM Elements
+    const tableBody = document.getElementById('task-table-body');
+    const emptyState = document.getElementById('empty-state');
+    const statTotal = document.getElementById('stat-total');
+    const statDone = document.getElementById('stat-done');
+    const statPercent = document.getElementById('stat-percent');
+    const progressBar = document.getElementById('progress-bar');
+
+    const taskModal = document.getElementById('task-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const taskForm = document.getElementById('task-form');
+    const taskIdInput = document.getElementById('task-id');
+    const taskNameInput = document.getElementById('task-name');
+    const taskCourseInput = document.getElementById('task-course');
+    const taskCategoryInput = document.getElementById('task-category');
+    const taskPriorityInput = document.getElementById('task-priority');
+    const taskDateInput = document.getElementById('task-date');
+    const taskTimeInput = document.getElementById('task-time');
+    const taskNotesInput = document.getElementById('task-notes');
+
+    const deleteModal = document.getElementById('delete-modal');
+
+    function loadTasks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [...defaultTasks];
+      } catch (e) {
+        return [...defaultTasks];
+      }
+    }
+
+    function saveTasks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+
+    function getCategoryBadge(cat) {
+      if (cat === 'Kelompok') {
+        return '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#fce688] text-[#6a5500]">Kelompok</span>';
+      }
+      return '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#0d9da4]/15 text-[#07585c]">Individu</span>';
+    }
+
+    function getPriorityBadge(prio) {
+      if (prio === 'High') {
+        return '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white">High</span>';
+      } else if (prio === 'Medium') {
+        return '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#0d9da4] text-white">Medium</span>';
+      }
+      return '<span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-slate-200 text-slate-700">Low</span>';
+    }
+
+    function formatDeadline(dateStr, timeStr) {
+      if (!dateStr && !timeStr) return '<span class="text-slate-400">Bebas</span>';
+      const parts = [];
+      if (dateStr) parts.push(`<span class="font-medium text-slate-700">${dateStr}</span>`);
+      if (timeStr) parts.push(`<span class="text-xs font-semibold text-[#0d9da4] bg-[#0d9da4]/10 px-2 py-0.5 rounded-md">${timeStr}</span>`);
+      return `<div class="flex flex-col gap-0.5 items-start">${parts.join('')}</div>`;
+    }
+
+    function updateStats() {
+      const total = tasks.length;
+      const done = tasks.filter(t => t.done).length;
+      const percent = total === 0 ? 0 : (done / total) * 100;
+      const percentText = percent.toFixed(1).replace('.', ',') + '%';
+
+      statTotal.textContent = total;
+      statDone.textContent = done;
+      statPercent.textContent = percentText;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    function renderTasks() {
+      tableBody.innerHTML = '';
+
+      if (tasks.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      tasks.forEach((task, index) => {
+        const tr = document.createElement('tr');
+        tr.className = `hover:bg-[#fce688]/20 transition ${task.done ? 'bg-slate-50/70' : ''}`;
+
+        tr.innerHTML = `
+          <td class="px-4 py-3 text-center font-semibold text-slate-500">${index + 1}</td>
+          <td class="px-4 py-3 text-center">
+            <input type="checkbox" class="task-checkbox" ${task.done ? 'checked' : ''} data-id="${task.id}" />
+          </td>
+          <td class="px-4 py-3 font-semibold ${task.done ? 'line-through text-slate-400' : 'text-slate-800'}">
+            ${escapeHtml(task.name)}
+          </td>
+          <td class="px-4 py-3 text-slate-600">${escapeHtml(task.course)}</td>
+          <td class="px-4 py-3 text-center">${getCategoryBadge(task.category)}</td>
+          <td class="px-4 py-3 text-center">${getPriorityBadge(task.priority)}</td>
+          <td class="px-4 py-3">${formatDeadline(task.date, task.time)}</td>
+          <td class="px-4 py-3 text-slate-600 text-xs">${escapeHtml(task.notes || '-')}</td>
+          <td class="px-4 py-3 text-center">
+            <div class="inline-flex items-center gap-1.5">
+              <button onclick="openEditModal('${task.id}')" title="Edit" class="p-1.5 rounded-lg text-[#0d9da4] hover:bg-[#0d9da4]/15 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+                </svg>
+              </button>
+              <button onclick="openDeleteModal('${task.id}')" title="Hapus" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </td>
+        `;
+        tableBody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.task-checkbox').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-id');
+          const task = tasks.find(t => t.id === id);
+          if (task) {
+            task.done = e.target.checked;
+            saveTasks();
+            renderTasks();
+          }
+        });
+      });
+
+      updateStats();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function openAddModal() {
+      modalTitle.textContent = 'Tambah Tugas Baru';
+      taskForm.reset();
+      taskIdInput.value = '';
+      taskModal.classList.remove('hidden');
+      taskModal.classList.add('flex');
+    }
+
+    window.openEditModal = function(id) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      modalTitle.textContent = 'Edit Tugas';
+      taskIdInput.value = task.id;
+      taskNameInput.value = task.name;
+      taskCourseInput.value = task.course;
+      taskCategoryInput.value = task.category;
+      taskPriorityInput.value = task.priority;
+      taskDateInput.value = task.date || '';
+      taskTimeInput.value = task.time || '';
+      taskNotesInput.value = task.notes || '';
+      taskModal.classList.remove('hidden');
+      taskModal.classList.add('flex');
+    };
+
+    function closeModal() {
+      taskModal.classList.add('hidden');
+      taskModal.classList.remove('flex');
+    }
+
+    window.openDeleteModal = function(id) {
+      deleteTargetId = id;
+      deleteModal.classList.remove('hidden');
+      deleteModal.classList.add('flex');
+    };
+
+    function closeDeleteModal() {
+      deleteTargetId = null;
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    }
+
+    // Event Listeners
+    document.getElementById('open-modal-btn').addEventListener('click', openAddModal);
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+
+    document.getElementById('cancel-delete-btn').addEventListener('click', closeDeleteModal);
+    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+      if (deleteTargetId) {
+        tasks = tasks.filter(t => t.id !== deleteTargetId);
+        saveTasks();
+        renderTasks();
+      }
+      closeDeleteModal();
+    });
+
+    taskForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = taskIdInput.value;
+      const taskData = {
+        id: id || Date.now().toString(),
+        name: taskNameInput.value.trim(),
+        course: taskCourseInput.value.trim(),
+        category: taskCategoryInput.value,
+        priority: taskPriorityInput.value,
+        date: taskDateInput.value,
+        time: taskTimeInput.value,
+        notes: taskNotesInput.value.trim(),
+        done: id ? (tasks.find(t => t.id === id)?.done || false) : false
+      };
+
+      if (id) {
+        const idx = tasks.findIndex(t => t.id === id);
+        if (idx !== -1) tasks[idx] = taskData;
+      } else {
+        tasks.push(taskData);
+      }
+
+      saveTasks();
+      renderTasks();
+      closeModal();
+    });
+
+    // Init
+    renderTasks();
+  </script>
+</body>
+</html>
